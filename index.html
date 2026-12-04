@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#000000">
-<title>2025届七年级二班信息档案</title>
+<title>2025届二班官方网站</title>
 <style>
 :root{
   --ink:#f8faff;
@@ -590,6 +590,271 @@ tbody td:last-child{
 
 .footer{position:relative;z-index:2;text-align:center;color:#8b99b8;font-size:11px;letter-spacing:.14em;margin-top:24px}
 
+
+/* 《红岩》概括 & 复习重点 通用类纸阅读器（左侧竖栏目录 + 中间类纸阅读区） */
+.hy-layout{
+  position:relative;
+  z-index:1;
+  display:grid;
+  grid-template-columns:190px 1fr;
+  gap:20px;
+  padding:22px 24px 26px;
+  align-items:start;
+}
+.hy-sidebar{
+  position:sticky;
+  top:18px;
+  border-radius:20px;
+  border:1px solid rgba(255,255,255,.32);
+  background:linear-gradient(155deg,rgba(255,255,255,.045),rgba(255,255,255,.008));
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.45),0 10px 26px rgba(0,0,0,.35);
+  overflow:hidden;
+}
+.hy-sidebar-title{
+  padding:13px 16px;
+  font-size:14px;
+  font-weight:750;
+  letter-spacing:.16em;
+  color:#ffffff;
+  text-align:center;
+  border-bottom:1px solid rgba(255,255,255,.22);
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0));
+}
+.hy-toc-list{
+  max-height:540px;
+  overflow-y:auto;
+  padding:8px;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(255,255,255,.28) transparent;
+}
+.hy-toc-list::-webkit-scrollbar{width:5px}
+.hy-toc-list::-webkit-scrollbar-thumb{background:rgba(255,255,255,.28);border-radius:99px}
+.hy-toc-btn{
+  width:100%;
+  text-align:left;
+  padding:9px 14px;
+  border-radius:12px;
+  border:1px solid transparent;
+  background:transparent;
+  color:#dce6fa;
+  font-size:13.5px;
+  font-weight:600;
+  letter-spacing:.06em;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  transition:all .2s cubic-bezier(.22,1,.36,1);
+}
+.hy-toc-btn:hover{
+  color:#ffffff;
+  background:rgba(255,255,255,.1);
+  border-color:rgba(255,255,255,.24);
+}
+.hy-toc-btn.active{
+  color:#2b1d0e;
+  font-weight:750;
+  background:linear-gradient(135deg,#f7eedc,#eadbc0);
+  border-color:rgba(255,255,255,.85);
+  box-shadow:0 4px 14px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.9);
+}
+.hy-toc-num{
+  font-size:11px;
+  opacity:.65;
+  font-variant-numeric:tabular-nums;
+}
+
+/* 类纸阅读质感卡片 */
+.hy-paper-stage{
+  min-width:0;
+}
+.hy-paper{
+  position:relative;
+  min-height:480px;
+  padding:38px 44px 36px;
+  border-radius:20px;
+  color:#2c2218;
+  /* 温润宣纸/米黄护眼书页纹理 */
+  background:
+    radial-gradient(circle at 18% 12%,rgba(255,255,255,.55) 0%,transparent 48%),
+    radial-gradient(circle at 85% 88%,rgba(214,193,158,.32) 0%,transparent 52%),
+    repeating-linear-gradient(0deg,rgba(138,112,78,.028) 0px,rgba(138,112,78,.028) 1px,transparent 1px,transparent 28px),
+    linear-gradient(165deg,#f8f2e4 0%,#f2e8d3 52%,#ebe0c7 100%);
+  border:1px solid rgba(255,244,222,.78);
+  box-shadow:
+    0 18px 44px rgba(0,0,0,.55),
+    0 2px 6px rgba(0,0,0,.25),
+    inset 0 0 38px rgba(182,152,108,.22),
+    inset 0 1.5px 1px rgba(255,255,255,.95);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  transition:opacity .22s ease,transform .22s ease;
+}
+.hy-paper:before{
+  content:"";
+  position:absolute;
+  top:14px;
+  bottom:14px;
+  left:20px;
+  width:1px;
+  background:linear-gradient(180deg,transparent,rgba(166,64,54,.24) 15%,rgba(166,64,54,.24) 85%,transparent);
+  pointer-events:none;
+}
+.hy-paper-meta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+  padding-bottom:14px;
+  margin-bottom:22px;
+  border-bottom:1.5px solid rgba(130,104,72,.22);
+  font-size:12px;
+  color:#7a6348;
+  letter-spacing:.1em;
+}
+.hy-paper-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:3px 10px;
+  border-radius:6px;
+  background:rgba(166,58,46,.1);
+  border:1px solid rgba(166,58,46,.26);
+  color:#9c2f25;
+  font-weight:700;
+}
+.hy-chapter-title{
+  margin:0 0 22px;
+  font-family:"Songti SC","SimSun","STSong","Noto Serif SC",Georgia,serif;
+  font-size:clamp(24px,3.2vw,32px);
+  font-weight:800;
+  letter-spacing:.12em;
+  color:#23180d;
+  text-align:center;
+}
+.hy-chapter-text{
+  margin:0 auto;
+  max-width:640px;
+  font-family:"Songti SC","SimSun","STSong","Noto Serif SC","PingFang SC",serif;
+  font-size:18px;
+  line-height:2.15;
+  letter-spacing:.05em;
+  color:#2b2116;
+  text-indent:2em;
+  text-align:justify;
+}
+
+/* 复习重点类纸多模块排版样式 */
+.rv-content{
+  margin:0 auto;
+  max-width:720px;
+  font-family:"Songti SC","SimSun","STSong","Noto Serif SC","PingFang SC",serif;
+  color:#2b2116;
+  line-height:1.95;
+  letter-spacing:.03em;
+}
+.rv-intro{
+  margin:0 0 20px;
+  padding:11px 16px;
+  border-radius:10px;
+  background:rgba(130,104,72,.08);
+  border-left:3px solid #9c2f25;
+  font-size:14.5px;
+  color:#5c4730;
+}
+.rv-block{
+  margin-bottom:20px;
+}
+.rv-block:last-child{
+  margin-bottom:0;
+}
+.rv-block-title{
+  margin:0 0 10px;
+  padding-bottom:6px;
+  border-bottom:1px dashed rgba(130,104,72,.28);
+  font-size:18px;
+  font-weight:800;
+  color:#7a2219;
+  letter-spacing:.06em;
+}
+.rv-list{
+  margin:0;
+  padding-left:1.35em;
+}
+.rv-list li{
+  margin-bottom:8px;
+  font-size:15.5px;
+  text-align:justify;
+}
+.rv-list li strong{
+  color:#1f150b;
+}
+
+.hy-paper-footer{
+  margin-top:32px;
+  padding-top:16px;
+  border-top:1px dashed rgba(130,104,72,.26);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.hy-note{
+  font-size:12px;
+  color:#856e52;
+  line-height:1.6;
+  max-width:460px;
+}
+.hy-nav-btns{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.hy-page-btn{
+  padding:7px 14px;
+  border-radius:999px;
+  border:1px solid rgba(130,104,72,.35);
+  background:rgba(255,255,255,.58);
+  color:#3b2c1d;
+  font-size:12.5px;
+  font-weight:650;
+  cursor:pointer;
+  transition:all .2s ease;
+}
+.hy-page-btn:hover:not(:disabled){
+  background:#ffffff;
+  border-color:#8c6b45;
+  transform:translateY(-1px);
+}
+.hy-page-btn:disabled{
+  opacity:.4;
+  cursor:not-allowed;
+}
+@media(max-width:740px){
+  .hy-layout{grid-template-columns:1fr;padding:16px}
+  .hy-sidebar{position:static}
+  .hy-toc-list{
+    max-height:none;
+    flex-direction:row;
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    padding:8px;
+  }
+  .hy-toc-btn{width:auto;flex-shrink:0;padding:8px 12px}
+  .hy-paper{padding:26px 22px 24px;min-height:380px}
+  .hy-paper:before{display:none}
+  .hy-chapter-text{font-size:16px;line-height:2}
+  .rv-list li{font-size:14.5px}
+}
+
 @keyframes rise{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
 @media(max-width:680px){
   .wrap{padding:44px 0 36px}
@@ -616,7 +881,7 @@ tbody td:last-child{
 <main class="wrap">
   <header class="hero">
     <div class="eyebrow"><span class="dot"></span> CLASS ARCHIVE · 2025</div>
-    <h1>2025届七年级二班信息档案</h1>
+    <h1>2025届二班官方网站</h1>
     <p class="subtitle">记录班级时光 · 收藏共同记忆</p>
     <div class="contact-note">如有补充和纠错，请联系作者，联系方式：QQ：2730765221 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 微信：YanyuanP-7891</div>
   </header>
@@ -639,6 +904,8 @@ tbody td:last-child{
     <button type="button" class="nav-tab" data-target="classinfo">🏫 班级信息</button>
     <button type="button" class="nav-tab" data-target="author">✨ 作者</button>
     <button type="button" class="nav-tab" data-target="christmas">🎄 圣诞快乐</button>
+    <button type="button" class="nav-tab" data-target="hongyan">📕 《红岩》概括</button>
+    <button type="button" class="nav-tab" data-target="review">📚 复习重点</button>
   </nav>
 
   <!-- ================= 栏目一：大事年表 ================= -->
@@ -954,6 +1221,80 @@ tbody td:last-child{
     </section>
   </div>
 
+  <!-- ================= 栏目七：《红岩》概括 ================= -->
+  <div id="tab-hongyan" style="display:none">
+    <section class="panel" aria-label="《红岩》第一章至第三十章内容概括">
+      <div class="panel-head">
+        <div class="panel-label"><span class="icon">📕</span> 《红岩》第一章至第三十章 · 逐章内容概括</div>
+        <div class="head-actions">
+          <span class="count" id="hy-progress-badge">正在阅读：第一章 (1 / 30)</span>
+        </div>
+      </div>
+      <div class="hy-layout">
+        <aside class="hy-sidebar" aria-label="章节目录">
+          <div class="hy-sidebar-title">目 录</div>
+          <div class="hy-toc-list" id="hy-toc-list"></div>
+        </aside>
+        <div class="hy-paper-stage">
+          <article class="hy-paper" id="hy-paper-card">
+            <div>
+              <div class="hy-paper-meta">
+                <span class="hy-paper-tag">《红岩》逐章精要</span>
+                <span id="hy-paper-sub">全书三十章 · 经典版本整理</span>
+              </div>
+              <h2 class="hy-chapter-title" id="hy-chapter-title">第一章</h2>
+              <p class="hy-chapter-text" id="hy-chapter-text"></p>
+            </div>
+            <div class="hy-paper-footer">
+              <span class="hy-note" id="hy-note-text"></span>
+              <div class="hy-nav-btns">
+                <button type="button" class="hy-page-btn" id="hy-prev-btn">← 上一章</button>
+                <button type="button" class="hy-page-btn" id="hy-next-btn">下一章 →</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= 栏目八：复习重点 ================= -->
+  <div id="tab-review" style="display:none">
+    <section class="panel" aria-label="八年级上册期末复习重点">
+      <div class="panel-head">
+        <div class="panel-label"><span class="icon">📚</span> 八年级上册期末复习重点</div>
+        <div class="head-actions">
+          <span class="count" id="rv-progress-badge">当前科目：语文 (1 / 6)</span>
+        </div>
+      </div>
+      <div class="hy-layout">
+        <aside class="hy-sidebar" aria-label="复习科目目录">
+          <div class="hy-sidebar-title">科 目</div>
+          <div class="hy-toc-list" id="rv-toc-list"></div>
+        </aside>
+        <div class="hy-paper-stage">
+          <article class="hy-paper" id="rv-paper-card">
+            <div>
+              <div class="hy-paper-meta">
+                <span class="hy-paper-tag">八年级上册期末复习精简版</span>
+                <span id="rv-paper-sub">语文 · 数学 · 英语 · 物理 · 政治 · 历史</span>
+              </div>
+              <h2 class="hy-chapter-title" id="rv-subject-title">语文</h2>
+              <div class="rv-content" id="rv-subject-body"></div>
+            </div>
+            <div class="hy-paper-footer">
+              <span class="hy-note" id="rv-note-text"></span>
+              <div class="hy-nav-btns">
+                <button type="button" class="hy-page-btn" id="rv-prev-btn">← 上一科</button>
+                <button type="button" class="hy-page-btn" id="rv-next-btn">下一科 →</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </div>
+
 <footer class="footer">MADE OF OUR DAYS · CLASS 7-2<div style="margin-top:10px;"><a href="https://pjy.ccwu.cc/" target="_blank" rel="noopener noreferrer" style="color:#a8ceff;text-decoration:none;letter-spacing:.08em;font-size:12px;">https://pjy.ccwu.cc/</a></div></footer>
 </main>
 
@@ -971,6 +1312,8 @@ const tabGrades = document.getElementById('tab-grades');
 const tabClassInfo = document.getElementById('tab-classinfo');
 const tabAuthor = document.getElementById('tab-author');
 const tabChristmas = document.getElementById('tab-christmas');
+const tabHongyan = document.getElementById('tab-hongyan');
+const tabReview = document.getElementById('tab-review');
 
 navTabs.forEach(btn => {
   btn.addEventListener('click', () => {
@@ -983,6 +1326,8 @@ navTabs.forEach(btn => {
     tabClassInfo.style.display = target === 'classinfo' ? 'block' : 'none';
     tabAuthor.style.display = target === 'author' ? 'block' : 'none';
     tabChristmas.style.display = target === 'christmas' ? 'block' : 'none';
+    tabHongyan.style.display = target === 'hongyan' ? 'block' : 'none';
+    tabReview.style.display = target === 'review' ? 'block' : 'none';
     if (target === 'christmas' && typeof window.resizeXmasTree === 'function') {
       requestAnimationFrame(() => window.resizeXmasTree());
     }
@@ -2274,6 +2619,445 @@ authorForm.addEventListener('submit', function(event) {
     btn.addEventListener('pointercancel', finishPress);
     btn.addEventListener('lostpointercapture', finishPress);
   });
+})();
+
+
+// 《红岩》第一章至第三十章数据与类纸目录阅读器
+const HONGYAN_NOTE = "说明：以下按常见的全书三十章版本整理，每章概括约一百二十字，内容以梳理主要人物和情节为主。不同版本的排版或分章细节可能略有差异，请以手中原书为准。";
+const HONGYAN_CHAPTERS = [{"num": 1, "label": "第一章", "rawTitle": "第01章", "content": "1948年元旦，重庆城局势紧张，余新江向甫志高报告兵工厂遭特务纵火的情况。许云峰决定在沙磁区开设书店，作为地下工作的联络点，并安排陈松林负责书店。陈松林到重庆大学送刊物时，遇见成瑶等进步学生抗议特务行径，也目睹学生黎纪纲受到欺压。"}, {"num": 2, "label": "第二章", "rawTitle": "第02章", "content": "陈松林在沙坪书店结识了常来读书的青年郑克昌，对方以失业、爱读书的形象取得他的好感。后来陈松林到重庆大学，发现郑克昌住在黎纪纲处，并得知两人是亲戚。与此同时，成瑶从华为那里接触到《挺进报》，地下宣传与校园活动逐渐联系起来。"}, {"num": 3, "label": "第三章", "rawTitle": "第03章", "content": "成瑶把《挺进报》带回家，与二哥成岗谈起革命工作，两人因安全问题发生争论。成岗回忆自己参加革命、帮助工厂恢复生产的经历，随后重新承担组织任务。江姐前来交接工作，安排成岗负责印刷《挺进报》和刻写钢板，并由李敬原直接领导。"}, {"num": 4, "label": "第四章", "rawTitle": "第04章", "content": "江姐受组织安排前往川北工作，临行前甫志高为她送行，华为随后陪她继续赶路。途中江姐看到丈夫彭松涛牺牲的消息，内心悲痛却仍坚持完成任务。到达游击队驻地后，她见到华为的母亲、被称为“双枪老太婆”的游击队领导人，两人相互慰藉，继续投入斗争。"}, {"num": 5, "label": "第五章", "rawTitle": "第05章", "content": "郑克昌继续伪装成热心进步事业的青年，逐步取得甫志高的信任。另一边，成岗努力改进印刷设备，使《挺进报》的印制更加顺利。李敬原传达组织关于改进报纸印刷方式的安排，地下宣传工作逐渐扩大，也让敌人更加注意追查报纸来源。"}, {"num": 6, "label": "第六章", "rawTitle": "第06章", "content": "特务头子徐鹏飞因始终查不清《挺进报》的来源而焦躁，开始加强对地下组织和进步人士的侦查。敌人从纵火案及其他线索入手，逐渐把注意力转向沙坪书店。沈养斋又向徐鹏飞透露黎纪纲、郑克昌接近地下组织的情况，特务机关随即准备展开抓捕行动。"}, {"num": 7, "label": "第七章", "rawTitle": "第07章", "content": "许云峰察觉郑克昌的言行可疑，判断书店可能已经受到敌人监视，便提醒陈松林尽快撤离，并调整组织安排。他还要求甫志高提高警惕、及时转移人员。可是甫志高没有认真执行指示，反而因麻痹大意落入特务圈套，被敌人逮捕，地下组织面临严重危机。"}, {"num": 8, "label": "第八章", "rawTitle": "第08章", "content": "许云峰在茶馆与李敬原交换情况，得知甫志高已经叛变，便设法保护尚未暴露的同志。为掩护李敬原，他主动承担风险；成岗也因留下联络暗号而被捕。李敬原及时安排成瑶转移，并鼓励她继续参加革命工作，使年轻一代接过宣传与联络的任务。"}, {"num": 9, "label": "第九章", "rawTitle": "第09章", "content": "许云峰和成岗被捕后，徐鹏飞亲自审讯，企图用威逼、利诱和恐吓迫使他们交代组织情况。两人始终坚守秘密，没有向敌人屈服。成岗还写下表达坚定信念的文字，表明自己绝不背叛同志。敌人从他们口中得不到情报，只能不断变换审讯手段。"}, {"num": 10, "label": "第十章", "rawTitle": "第10章", "content": "为了制造胜利假象并诱使许云峰妥协，徐鹏飞安排宴请活动，企图把审讯包装成双方合作。许云峰很快看穿敌人的用意，当面揭穿其阴谋。毛人凤也亲自出面劝降，仍未能动摇他的信念。与此同时，山城再次出现《挺进报》，使敌人的得意和恐慌形成鲜明对照。"}, {"num": 11, "label": "第十一章", "rawTitle": "第11章", "content": "刘思扬被捕后被关进渣滓洞，特务企图通过断水、恶劣伙食等方式折磨革命者。狱中同志互相鼓励，龙光华抄写叶挺的《囚歌》激励大家坚持斗争。老大哥劝难友们保存体力、团结一致，面对敌人的威胁和不公，大家仍努力维护尊严与信念。"}, {"num": 12, "label": "第十二章", "rawTitle": "第12章", "content": "暴雨过后，余新江在狱中与曾经教过自己的老师相认，感受到同志之间深厚的情谊。许云峰被押入牢房后，高声唱起革命歌曲，其他难友也相继应和。女牢中“监狱之花”出生，为阴暗的牢狱带来一丝希望；龙光华在放风时又因取水受到特务刁难。"}, {"num": 13, "label": "第十三章", "rawTitle": "第13章", "content": "龙光华因伤病和敌人的迫害牺牲，狱中同志悲愤不已，要求为他举行追悼活动。特务企图阻止大家悼念，并继续以恶劣条件压迫政治犯。难友们团结起来展开绝食抗议，坚持要求改善待遇和尊重基本权利，经过数日斗争，敌人被迫作出让步。"}, {"num": 14, "label": "第十四章", "rawTitle": "第14章", "content": "江姐在川北工作期间，地下组织遭到叛徒出卖，敌人逐渐掌握了她的行踪。甫志高以送来重要物资、请求协助为借口接近江姐，江姐起初并未察觉其真实身份。特务随后设下圈套，江姐不幸被捕。她虽身处险境，仍惦记同志安危，表现出沉着与坚强。"}, {"num": 15, "label": "第十五章", "rawTitle": "第15章", "content": "江姐被捕后，特务多次提审，妄图从她口中取得地下组织情报，但她始终守口如瓶。敌人施加残酷折磨，仍无法使她屈服。渣滓洞的同志听到消息后十分担忧，便用歌声、慰问信和诗文鼓励她，表达战友间的关怀，也坚定了共同斗争的决心。"}, {"num": 16, "label": "第十六章", "rawTitle": "第16章", "content": "狱中传来外部战局向好的消息，难友们看到了胜利的希望。为了鼓舞士气，大家克服监狱条件限制，筹备并举行新年联欢。歌声、诗朗诵和互相祝福让牢房充满团结乐观的气氛，也展现出革命者在艰难环境中依然保持的信念与生活热情。"}, {"num": 17, "label": "第十七章", "rawTitle": "第17章", "content": "成瑶以记者身份参加新闻发布会，针对国民党当局所谓“和谈”提出尖锐问题，揭露其虚伪。重庆学生举行游行请愿，工人也以罢工表达诉求，社会运动不断发展。敌人试图抓捕和压制进步人士，成瑶在陈松林的提醒和帮助下继续承担宣传工作。"}, {"num": 18, "label": "第十八章", "rawTitle": "第18章", "content": "刘思扬的家人利用关系设法营救他，敌人便假意释放他，实际上将他软禁在家中，企图迫使他脱离革命。刘思扬很快识破阴谋，没有接受优越生活的诱惑，并设法与外界联系。借助送奶工人等秘密联络方式，他把消息传递出去，仍坚持自己的政治立场。"}, {"num": 19, "label": "第十九章", "rawTitle": "第19章", "content": "刘思扬再次被捕后被押往白公馆，在那里意外遇见成岗。成岗经历了敌人的药物控制和审讯折磨，却始终保持清醒与坚定。白公馆的牢房环境与渣滓洞不同，狱中各类人物的处境也更复杂。刘思扬逐渐取得同志信任，开始了解新的狱中斗争情况。"}, {"num": 20, "label": "第二十章", "rawTitle": "第20章", "content": "刘思扬逐渐重新获得组织同志的信任，成岗则设法在狱中继续编印《挺进报》，让被关押的战友了解外部消息。小萝卜头渴望自由和外面的世界，也在狱中坚持学习、帮助传递信息。与此同时，同志们交流黄以声、华子良和胡浩等人的情况，并关注解放军渡江进展。"}, {"num": 21, "label": "第二十一章", "rawTitle": "第21章", "content": "特务郑克昌伪装成进步记者，被关进白公馆楼七室，企图接近余新江等人、探听地下组织情况。他用言语试探并制造矛盾，逐渐露出破绽。余新江保持警惕，与同志们商量应对办法，最终识破其身份，使敌人的渗透计划失败，也避免更多秘密暴露。"}, {"num": 22, "label": "第二十二章", "rawTitle": "第22章", "content": "狱中同志通过广播和新消息判断外部形势，既盼望解放，也对敌人可能采取的疯狂行动做好准备。《挺进报》的秘密活动一度被敌人察觉，胡浩受到审讯。危急时刻，齐晓轩挺身而出保护同志，承担责任并据理应对，使特务难以继续追查真正的组织情况。"}, {"num": 23, "label": "第二十三章", "rawTitle": "第23章", "content": "狱中人员重新调整牢房，同志们借此观察环境、交换消息，也逐渐了解华子良这个看似糊涂、行动古怪的人。大家通过借阅书籍和谈论外部形势，获得新的信息。表面平静的日常生活之下，狱中同志仍在寻找恢复联系、争取自由的机会。"}, {"num": 24, "label": "第二十四章", "rawTitle": "第24章", "content": "齐晓轩和成岗商议越狱准备，认为必须尽快恢复白公馆与地下党的联系。华子良主动承担传递消息的任务，准备利用外出采购的机会接近组织。与此同时，许云峰在被囚禁的地牢中悄悄开凿通道，为同志们留下突围的希望；狱外的游击队也开始配合行动。"}, {"num": 25, "label": "第二十五章", "rawTitle": "第25章", "content": "敌人内部传来更加严厉的处置命令，严醉带回要求提前、分批秘密处决政治犯的计划，狱中形势愈发危急。与此同时，渣滓洞女牢的同志们秘密绣制红旗，以表达迎接解放的决心。江姐和李青竹等人彼此鼓励，做好面对考验的准备，战友情谊更加深厚。"}, {"num": 26, "label": "第二十六章", "rawTitle": "第26章", "content": "渣滓洞和白公馆的同志加紧准备越狱，努力寻找内外配合的机会。白公馆中黄将军遭到敌人迫害，狱中局势更加紧张。华子良外出联络时未能顺利完成接头，行动受到阻碍，甚至一度陷入危险。同志们只得重新评估计划，等待新的时机。"}, {"num": 27, "label": "第二十七章", "rawTitle": "第27章", "content": "随着解放军不断推进，狱内外的秘密联系受到干扰，敌人也因局势恶化而更加慌乱。徐鹏飞等特务头目忙于安排撤退和善后，企图掩盖罪行。与此同时，兵工厂工人和地下力量积极行动，设法阻止敌人破坏设施、逃脱追究，山城迎来解放前最紧张的时刻。"}, {"num": 28, "label": "第二十八章", "rawTitle": "第28章", "content": "胡浩表达加入党组织的愿望，狱中同志的信念在危急关头更加坚定。华子良寻找机会摆脱敌人控制，设法向外界传递重要情况。徐鹏飞亲自来到白公馆，敌人加紧执行罪恶计划；许云峰面对生死考验仍镇定自若，把生的希望留给战友，英勇牺牲。"}, {"num": 29, "label": "第二十九章", "rawTitle": "第29章", "content": "歌乐山方向传来解放军推进的炮声，渣滓洞的同志判断决战时刻已经到来，开始按照计划组织行动。大家互相配合、突破看守阻挠，并准备与外部力量接应。长期被囚禁的革命者终于把希望化为行动，狱中的反抗与山城解放的进程紧密相连。"}, {"num": 30, "label": "第三十章", "rawTitle": "第30章", "content": "国民党特务在败局已定时仍企图破坏山城，徐鹏飞得知局势失控后惊慌失措。工人群众自发守护工厂和城市，阻止敌人实施破坏。白公馆的同志利用许云峰留下的秘密通道突围，狱内外力量最终汇合。小说在冲锋号声与迎接解放的希望中结束。"}];
+
+(function initHongyanReader() {
+  const tocList = document.getElementById('hy-toc-list');
+  const titleEl = document.getElementById('hy-chapter-title');
+  const textEl = document.getElementById('hy-chapter-text');
+  const noteEl = document.getElementById('hy-note-text');
+  const badgeEl = document.getElementById('hy-progress-badge');
+  const prevBtn = document.getElementById('hy-prev-btn');
+  const nextBtn = document.getElementById('hy-next-btn');
+  if (!tocList || !titleEl || !textEl) return;
+
+  noteEl.textContent = HONGYAN_NOTE;
+  let currentIndex = 0;
+
+  HONGYAN_CHAPTERS.forEach((ch, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'hy-toc-btn' + (idx === 0 ? ' active' : '');
+    btn.dataset.index = String(idx);
+    btn.innerHTML = `<span>${ch.label}</span><span class="hy-toc-num">${String(ch.num).padStart(2, '0')}</span>`;
+    btn.addEventListener('click', () => selectChapter(idx));
+    tocList.appendChild(btn);
+  });
+
+  function selectChapter(idx) {
+    if (idx < 0 || idx >= HONGYAN_CHAPTERS.length) return;
+    currentIndex = idx;
+    const ch = HONGYAN_CHAPTERS[idx];
+
+    titleEl.textContent = ch.label;
+    textEl.textContent = ch.content;
+    badgeEl.textContent = `正在阅读：${ch.label} (${ch.num} / ${HONGYAN_CHAPTERS.length})`;
+
+    const btns = tocList.querySelectorAll('.hy-toc-btn');
+    btns.forEach((b, i) => {
+      b.classList.toggle('active', i === idx);
+    });
+
+    if (prevBtn) prevBtn.disabled = idx === 0;
+    if (nextBtn) nextBtn.disabled = idx === HONGYAN_CHAPTERS.length - 1;
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      if (currentIndex > 0) {
+        selectChapter(currentIndex - 1);
+        const activeBtn = tocList.querySelector('.hy-toc-btn.active');
+        if (activeBtn) activeBtn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      if (currentIndex < HONGYAN_CHAPTERS.length - 1) {
+        selectChapter(currentIndex + 1);
+        const activeBtn = tocList.querySelector('.hy-toc-btn.active');
+        if (activeBtn) activeBtn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+    });
+  }
+
+  selectChapter(0);
+})();
+
+// 复习重点六科数据与类纸目录阅读器
+const REVIEW_NOTE = "提示：本资料保留原复习文档中的主要考点、公式、课文主题和历史时间线，删减重复解释。教材版本及学校考试范围可能不同，请以任课老师要求为准。";
+const REVIEW_SUBJECTS = [
+  {
+    num: 1,
+    label: "语文",
+    sub: "基础知识 · 文学常识 · 重点课文 · 文言古诗 · 名著写作",
+    intro: "全面覆盖八年级上册字音字形、现代文阅读考点、文言文古诗词主旨及两部必读名著。",
+    blocks: [
+      {
+        title: "1. 基础知识与语言运用",
+        items: [
+          "<strong>字音字形：</strong>重点掌握芜湖（wú）、击溃（kuì）、督战（dū）、绥靖（suí jìng）、阻遏（è）、荻港（dí）、歼灭（jiān）、要塞（sài）、锐不可当（dāng）、蹒跚（pán shān）、狼藉（jí）、差使（chāi）、奔丧（sāng）、簌簌（sù）、重峦叠嶂（zhàng）、斟酌（zhēn zhuó）、属引（zhǔ）、绝巘（yǎn）、溯（sù）、湍（tuān）。",
+          "<strong>词语积累：</strong>摧枯拉朽、锐不可当、触目伤怀、重峦叠嶂等；注意形近字、近义词和语境辨析。",
+          "<strong>语言运用：</strong>病句（成分残缺、搭配不当、语序不当、前后矛盾、表意不明）、标点、修辞及作用、句子衔接、关联词、语言得体。"
+        ]
+      },
+      {
+        title: "2. 文学常识：作者与作品",
+        items: [
+          "<strong>现代篇目：</strong>毛泽东—《消息二则》；鲁迅—《藤野先生》（《朝花夕拾》）；萧红—《回忆鲁迅先生》；朱自清—《背影》；茅盾—《白杨礼赞》；汪曾祺—《昆明的雨》；茅以升—《中国石拱桥》；叶圣陶—《苏州园林》。",
+          "<strong>文言篇目：</strong>郦道元—《三峡》（《水经注》）；陶弘景—《答谢中书书》；苏轼—《记承天寺夜游》；吴均—《与朱元思书》；《愚公移山》出自《列子》；司马迁—《周亚夫军细柳》（《史记》）；《孟子》是儒家经典。"
+        ]
+      },
+      {
+        title: "3. 重点课文与阅读考点",
+        items: [
+          "<strong>《藤野先生》：</strong>按“东京—仙台—离开仙台”梳理线索；“幻灯片事件”促使鲁迅弃医从文；藤野先生治学严谨、诚恳、没有民族偏见。",
+          "<strong>《背影》：</strong>抓住父亲买橘子的动作描写“攀、缩、微倾”，体会深沉父爱；理解“我”由不理解到理解、愧疚和怀念的情感变化。",
+          "<strong>《白杨礼赞》：</strong>托物言志、象征；白杨象征北方农民和抗日军民质朴、坚强、不屈的精神。",
+          "<strong>《昆明的雨》：</strong>借雨季、菌子、杨梅、缅桂花等日常景物，表达对昆明生活的怀念；语言平淡质朴。",
+          "<strong>《中国石拱桥》：</strong>说明石拱桥历史悠久、形式优美、结构坚固，以赵州桥、卢沟桥为例。",
+          "<strong>《苏州园林》：</strong>总特征是“图画美”，从布局、配色、花木等方面说明。",
+          "<strong>《人民英雄永垂不朽》《梦回繁华》：</strong>掌握说明对象、说明顺序、说明方法及说明语言的准确性。",
+          "<strong>《美丽的颜色》：</strong>体会居里夫人坚韧执着、热爱科学、无私奉献的品质。",
+          "<strong>《回忆鲁迅先生》《天上有颗“南仁东星”》：</strong>抓住生活细节和典型事例，分析人物形象与精神品质。",
+          "<strong>记叙文通用：</strong>人物形象、细节和环境描写作用、关键句含义、线索、结构、情感变化。",
+          "<strong>说明文通用：</strong>说明对象及特征；时间、空间、逻辑顺序；举例子、列数字、作比较、打比方、分类别、下定义、引资料、摹状貌；语言要准确。"
+        ]
+      },
+      {
+        title: "4. 文言文与古诗词",
+        items: [
+          "<strong>文言文重点篇目：</strong>《三峡》《答谢中书书》《记承天寺夜游》《与朱元思书》《孟子》三章、《愚公移山》《周亚夫军细柳》。复习通假字、古今异义、一词多义、词类活用、特殊句式、断句和重点句翻译。",
+          "<strong>主旨速记：</strong>《三峡》写山高峻、水势及四时景色；《答谢中书书》赞美山川之美；《记承天寺夜游》借月色表现旷达与被贬后的复杂心境；《与朱元思书》写富春江山水之美及对自然的热爱；《得道多助，失道寡助》强调“人和”；《富贵不能淫》提出大丈夫标准；《生于忧患，死于安乐》强调忧患意识；《愚公移山》赞扬坚持不懈；《周亚夫军细柳》表现治军严明。",
+          "<strong>古诗词十首：</strong>《野望》《黄鹤楼》《使至塞上》《渡荆门送别》《钱塘湖春行》《饮酒（其五）》《春望》《雁门太守行》《赤壁》《渔家傲》。",
+          "<strong>诗歌鉴赏：</strong>常考景物描写、动静结合、虚实结合、炼字、对比、用典和情感；答题按“手法＋内容＋效果/情感”组织。理解性默写注意易错字，尽量背熟全诗。"
+        ]
+      },
+      {
+        title: "5. 名著与写作",
+        items: [
+          "<strong>《红星照耀中国》：</strong>作者埃德加·斯诺，记录其1936年在陕北革命根据地的见闻；关注红军长征、毛泽东、周恩来、彭德怀、“红小鬼”等，纪实作品强调真实性。",
+          "<strong>《红岩》：</strong>围绕重庆解放前夕渣滓洞、白公馆中的革命斗争，重点人物有江姐、许云峰、成岗、华子良、小萝卜头；关注情节、人物品质和革命精神。",
+          "<strong>写作要点：</strong>新闻要素完整、标题简明、导语概括、真实客观；传记选典型事例并突出人物精神；写景抓特点、顺序和感官；作文注意审题、选材、结构、语言得体。"
+        ]
+      }
+    ]
+  },
+  {
+    num: 2,
+    label: "数学",
+    sub: "苏科版（2024年修订版）· 五大核心章节",
+    intro: "按2024年修订版苏科版八年级上册整理：三角形、实数、勾股定理、平面直角坐标系、一次函数。",
+    blocks: [
+      {
+        title: "1. 三角形",
+        items: [
+          "<strong>三边与内角：</strong>两边之和大于第三边，两边之差小于第三边；内角和180°；外角等于不相邻两内角之和；大边对大角。",
+          "<strong>全等三角形：</strong>对应边、对应角相等。判定：SSS（三边）、SAS（两边及夹角）、ASA（两角及夹边）、AAS（两角及一角的对边）、HL（直角三角形斜边和一条直角边）。SSA、AAA不能判定全等。",
+          "<strong>特殊线与等腰三角形：</strong>线段垂直平分线上的点到线段两端点距离相等；角平分线上的点到角两边距离相等。等腰三角形：等边对等角，底边上的高、中线、顶角平分线三线合一；等边三角形三边相等、三角均为60°。"
+        ]
+      },
+      {
+        title: "2. 实数",
+        items: [
+          "<strong>平方根与立方根：</strong>正数有两个平方根，0的平方根为0，负数没有实数平方根；算术平方根非负。记住：√(a²) = |a|。任何实数都有唯一立方根，负数也有立方根。",
+          "<strong>实数分类与运算：</strong>有理数包括整数和分数；无理数是无限不循环小数；有理数与无理数统称实数。掌握实数分类、数轴表示、大小比较、相反数、绝对值和近似数。"
+        ]
+      },
+      {
+        title: "3. 勾股定理",
+        items: [
+          "<strong>定理与逆定理：</strong>直角三角形两直角边a、b，斜边c：a² + b² = c²；求斜边 c = √(a² + b²)，求直角边 a = √(c² - b²)。逆定理：若最长边c满足 a² + b² = c²，则三角形为直角三角形。",
+          "<strong>常见勾股数与应用：</strong>3、4、5；5、12、13；8、15、17；7、24、25。应用于边长、距离、对角线、实际测量和最短路径；注意只适用于直角三角形。"
+        ]
+      },
+      {
+        title: "4. 平面直角坐标系",
+        items: [
+          "<strong>象限与坐标轴：</strong>第一象限(+,+)，第二象限(-,+)，第三象限(-,-)，第四象限(+,-)；x轴上y=0，y轴上x=0，原点(0,0)，坐标轴上的点不属于象限。",
+          "<strong>距离公式：</strong>点P(x,y)到x轴距离|y|，到y轴距离|x|，到原点距离√(x² + y²)；两点距离：√[(x₂ - x₁)² + (y₂ - y₁)²]。",
+          "<strong>平移与对称：</strong>平移：右(x+a, y)、左(x-a, y)、上(x, y+b)、下(x, y-b)。对称：关于x轴(x, -y)，关于y轴(-x, y)，关于原点(-x, -y)。重点训练坐标、面积、周长、动点和勾股综合题。"
+        ]
+      },
+      {
+        title: "5. 一次函数",
+        items: [
+          "<strong>表达式与交点：</strong>一次函数：y = kx + b（k≠0）；正比例函数：y = kx。图象为直线；与y轴交点(0, b)，与x轴交点(-b/k, 0)。",
+          "<strong>性质与解析式：</strong>k>0，函数值随x增大而增大；k<0，随x增大而减小。b决定与y轴交点；b=0时经过原点。求解析式常用待定系数法：设y = kx + b，代入两个已知点求k、b。",
+          "<strong>综合应用：</strong>两条直线联立可求交点；交点也是对应二元一次方程组的解。实际应用重点：行程、价格、收费、方案比较、分段函数及自变量取值范围。"
+        ]
+      }
+    ]
+  },
+  {
+    num: 3,
+    label: "英语",
+    sub: "译林版（2024修订版）· Unit 1 - Unit 8 语法与表达",
+    intro: "按2024修订版八个单元整理。词汇以课本单词和短语为准，以下重点压缩语法与常用表达。",
+    blocks: [
+      {
+        title: "Unit 1 — Unit 4 单元核心",
+        items: [
+          "<strong>Unit 1 Friendship（友谊）：</strong>重点语法：形容词比较级、最高级；as…as、not as/so…as、比较级+and+比较级、the+比较级…the+比较级。常用短语：be honest with、keep secrets、make friends with、share…with、have a sense of humour、tell the truth、encourage sb. to do。",
+          "<strong>Unit 2 School life（学校生活）：</strong>重点：比较级和最高级综合运用；much/even/a little修饰比较级；fewer修饰可数名词复数，less修饰不可数名词；the same as、different from、one of the+最高级+复数名词。",
+          "<strong>Unit 3 To be a good learner（学习方法）：</strong>重点语法：副词比较级和最高级；反身代词myself、yourself、himself、herself、itself、ourselves、yourselves、themselves。短语：teach oneself、stay up late、be curious about、find out、focus on、write down、make mistakes、set goals、read aloud。",
+          "<strong>Unit 4 Hands-on fun（动手实践）：</strong>重点语法：祈使句（动词原形；否定用Don’t；Let’s+动词原形）；should/shouldn’t+动词原形；had better/had better not+动词原形。"
+        ]
+      },
+      {
+        title: "Unit 5 — Unit 8 单元核心",
+        items: [
+          "<strong>Unit 5 Wild animals（野生动物）：</strong>重点语法：动词不定式to do，作宾语、目的状语和宾语补足语；常见结构want/hope/decide/plan to do，ask/tell/encourage sb. to do，in order to do。",
+          "<strong>Unit 6 Seasons（季节）：</strong>重点：行为动词、连系动词、及物/不及物动词；三种基本句型S+V、S+V+O、S+V+P。常见连系动词：be、look、sound、smell、taste、feel、become、get、turn、seem。",
+          "<strong>Unit 7 The natural world（自然世界）：</strong>重点句型：S+V+IO+DO（双宾语）；S+V+O+C（宾语补足语）。并列连词and、but、or、so；以及both…and、not only…but also、either…or、neither…nor，注意主谓就近一致。",
+          "<strong>Unit 8 Safe and sound（安全与灾害）：</strong>重点语法：过去进行时was/were+doing；否定was/were not+doing；一般疑问句把was/were提前。when常引出短暂动作，while常强调持续动作，as可表示两个动作同时发生。"
+        ]
+      },
+      {
+        title: "全册词形变换、易错点与写作",
+        items: [
+          "<strong>常见词形：</strong>friend→friendship；humour→humorous；success→successful/successfully；invent→invention/inventor；careful→carefully；easy→easily；happy→happily；danger→dangerous；pollute→pollution；pronounce→pronunciation；fog→foggy；snow→snowy。",
+          "<strong>高频易错：</strong>形容词修饰名词，副词修饰动词等；enjoy/finish后常接doing；want/hope/decide/plan后常接to do；make/let后常接动词原形；should/had better后接动词原形；过去进行时不能漏掉was/were。",
+          "<strong>写作主题：</strong>朋友、校园生活、学习方法、DIY、保护野生动物、喜欢的季节、保护环境、安全与自然灾害。写作注意结构清楚、时态人称正确、要点齐全，适当使用firstly、besides、however、finally、in my opinion等连接词。"
+        ]
+      }
+    ]
+  },
+  {
+    num: 4,
+    label: "物理",
+    sub: "八年级上册期末复习核心考点 · 五大专题",
+    intro: "系统梳理八年级上册声现象、物态变化、光现象、透镜及其应用、机械运动与测量全部高频考点及实验要点。",
+    blocks: [
+      {
+        title: "1. 声现象",
+        items: [
+          "<strong>产生与传播：</strong>声音由物体的振动产生，振动停止，发声也停止。声音的传播需要介质，真空不能传声。一般情况下，声速是固体＞液体＞气体。15℃空气中声速约340 m/s，声速与介质种类和温度有关。",
+          "<strong>回声与测距：</strong>人耳区分回声与原声的时间间隔至少0.1 s，15℃时声速是340 m/s。回声测距公式是 s＝vt/2（时间要除以2）。",
+          "<strong>声音的特性：</strong>音调由频率决定，响度由振幅和距离决定，音色由发声体的材料和结构决定。频率的单位是赫兹（Hz）。人耳的听觉范围是20～20000 Hz，高于20000 Hz是超声波，低于20 Hz是次声波。",
+          "<strong>声的利用与噪声控制：</strong>声的利用包括传递信息（B超、声呐）和传递能量（超声波清洗、碎石）。噪声的控制：在声源处、传播过程中、人耳处减弱。声音强弱的单位是分贝（dB）。",
+          "<strong>声现象常考辨析：</strong>“震耳欲聋”指响度大，“闻其声知其人”靠音色；琴弦越短、越细、越紧，音调越高；瓶中水越多，敲击时音调越高，吹瓶口时则相反。"
+        ]
+      },
+      {
+        title: "2. 物态变化",
+        items: [
+          "<strong>温度与温度计：</strong>温度表示物体的冷热程度。摄氏温度规定：标准大气压下，冰水混合物为0℃，沸水为100℃。温度计原理是液体的热胀冷缩。使用要点是玻璃泡浸没在被测液体中且不碰底碰壁，示数稳定后再读，读数时不离开被测液体，视线与液柱上表面相平。体温计量程35～42℃，分度值0.1℃，有缩口，可离开人体读数，使用前要甩一甩。",
+          "<strong>六种物态变化与熔化凝固：</strong>熔化、汽化、升华吸热；凝固、液化、凝华放热。晶体有固定的熔点，非晶体没有。晶体熔化的条件是达到熔点并继续吸热，熔化过程中吸热但温度不变。常见晶体有冰、海波、金属；常见非晶体有石蜡、玻璃、沥青。熔化、凝固图像：水平线段对应熔化（或凝固）过程，此时是固液共存态，要会读熔点和熔化时间。",
+          "<strong>汽化（蒸发与沸腾）：</strong>汽化有蒸发和沸腾两种方式，都吸热。蒸发在任何温度下都能发生，只在液体表面进行；影响蒸发快慢的因素是液体温度、表面积、表面空气流速，蒸发有致冷作用。沸腾在沸点下进行，液体内部和表面同时剧烈汽化，条件是达到沸点并继续吸热，沸点随气压升高而升高（高压锅的原理）。“探究水沸腾”实验：沸腾时温度不变；沸腾前气泡上升时变小，沸腾时气泡上升时变大；缩短加热时间可以用热水、减少水量、加盖。",
+          "<strong>液化、升华、凝华与易错判断：</strong>液化的方法是降低温度和压缩体积，“白气”不是水蒸气，而是水蒸气液化成的小水珠。升华和凝华的例子：樟脑丸变小、干冰、碘的升华；霜、雪、雾凇、冰花的凝华。自然界的水循环涉及蒸发、液化、凝华、熔化等多种物态变化。易错判断：露、雾是液化；霜、雪是凝华；冰雹是凝固；冬天窗玻璃上的水珠或冰花在内侧，夏天空调房窗户外侧起水珠；冬天呼出的“白气”和冰棒周围的“白气”都是液化。"
+        ]
+      },
+      {
+        title: "3. 光现象",
+        items: [
+          "<strong>光的直线传播：</strong>光源是自身能发光的物体，月亮不是光源。光在同种均匀介质中沿直线传播，现象有影子、小孔成像、日食、月食、激光准直。小孔成像是倒立的实像，像的形状与孔的形状无关。光在真空中的速度为3×10⁸ m/s。光年是长度单位。",
+          "<strong>光的反射定律：</strong>反射光线、入射光线、法线在同一平面内，反射光线和入射光线分居法线两侧，反射角等于入射角，反射时光路可逆。入射角、反射角都是与法线的夹角。镜面反射和漫反射都遵循反射定律。我们能从不同方向看到不发光的物体，是因为发生了漫反射。",
+          "<strong>平面镜成像：</strong>像与物大小相同，像与物到镜面距离相等，所成的像是虚像。像与物的连线垂直于镜面。平面镜成像实验：用玻璃板代替平面镜以便确定像的位置；用两支完全相同的蜡烛，运用等效替代法；光屏上承接不到虚像。光学作图：反射光路图和平面镜成像作图（对称法），注意实线、虚线和箭头。",
+          "<strong>色散、物体颜色与看不见的光：</strong>白光由红、橙、黄、绿、蓝、靛、紫七种色光组成。色光三原色是红、绿、蓝，颜料三原色是红、黄、蓝。透明物体的颜色由它透过的色光决定，不透明物体的颜色由它反射的色光决定。红外线热效应强，用于夜视、遥控、测温；紫外线能杀菌、使荧光物质发光、促进维生素D合成，用于验钞。",
+          "<strong>光的折射规律：</strong>光从空气斜射入水或其他介质时，折射光线向法线偏折，且折射时光路可逆。垂直入射时传播方向不变；光从水或玻璃斜射入空气时，折射角大于入射角。折射现象：水中的筷子“变弯”、池水“变浅”、海市蜃楼，看到的都是虚像，位置比实际偏高。折射光路作图：空气中的角总是较大的角。"
+        ]
+      },
+      {
+        title: "4. 透镜及其应用",
+        items: [
+          "<strong>透镜与特殊光线：</strong>凸透镜对光有会聚作用，凹透镜对光有发散作用。要认识主光轴、光心、焦点、焦距。三条特殊光线：平行于主光轴的光线折射后过焦点；过焦点的光线折射后平行于主光轴；过光心的光线方向不变。测凸透镜焦距：用平行光（太阳光）正对透镜，在光屏上找到最小最亮的光斑，光斑到光心的距离即焦距。",
+          "<strong>凸透镜成像规律与实验：</strong>实验先把蜡烛、凸透镜、光屏三者中心调到同一高度，再移动光屏找清晰的像。成像规律（u为物距，f为焦距，v为像距）：u＞2f 时成倒立缩小实像，f＜v＜2f，应用是照相机；u＝2f 时成倒立等大实像，v＝2f；f＜u＜2f 时成倒立放大实像，v＞2f，应用是投影仪；u＝f 时不成像；u＜f 时成正立放大虚像，应用是放大镜。口诀：一倍焦距分虚实，二倍焦距分大小。",
+          "<strong>动态变化与实验细节：</strong>成实像时，物距变小，像距变大，像变大（物近像远像变大）；成虚像时，物距变大，像变大。蜡烛燃烧变短，光屏上的像向上移动；遮住透镜一部分，像仍完整，只是变暗。",
+          "<strong>眼睛、视力矫正与光学仪器：</strong>眼睛的晶状体相当于凸透镜，视网膜相当于光屏，成倒立、缩小的实像。近视眼的像成在视网膜前，用凹透镜矫正；远视眼的像成在视网膜后，用凸透镜矫正。显微镜的物镜成倒立放大的实像，目镜相当于放大镜；望远镜的物镜成倒立缩小的实像，目镜相当于放大镜。"
+        ]
+      },
+      {
+        title: "5. 机械运动与测量",
+        items: [
+          "<strong>长度、时间测量与误差：</strong>长度基本单位是米（m），1 m＝10³ mm＝10⁶ μm＝10⁹ nm，1 km＝10³ m。刻度尺使用：看零刻度线、量程、分度值；刻度线紧贴被测物；视线与尺面垂直；估读到分度值的下一位并写单位。时间基本单位是秒（s），1 h＝60 min＝3600 s，停表读数要先读分针再读秒针。误差不可避免，只能减小；错误是不遵守规则造成的，可以避免。减小误差的办法有多次测量取平均值、选用精密仪器、改进测量方法。特殊测量方法：累积法（测一张纸的厚度、细铜丝直径）、化曲为直法（测地图上的路线）、平移法（测硬币直径）。",
+          "<strong>参照物与运动相对性：</strong>机械运动是物体位置的变化。判断运动或静止要先选参照物，参照物可以任意选取（不能选研究对象本身），选择不同，结论可能不同，所以运动和静止是相对的。",
+          "<strong>速度、平均速度与计算题型：</strong>速度表示物体运动的快慢，公式 v＝s/t，1 m/s＝3.6 km/h。匀速直线运动的速度大小和方向都不变，其 s-t 图像是过原点的倾斜直线，v-t 图像是平行于时间轴的直线。变速运动用平均速度描述，平均速度＝总路程÷总时间，不是速度的平均值。测量平均速度实验：原理 v＝s/t，器材是斜面、小车、刻度尺、停表；斜面坡度要小，便于测时间；小车下滑越往下速度越大。常见计算题类型：过桥或过隧道（路程＝桥长＋车长）、相遇与追及、回声测距、交通标志牌、列车时刻表、s-t 图像读数据。"
+        ]
+      }
+    ]
+  },
+  {
+    num: 5,
+    label: "政治",
+    sub: "道德与法治（人教版 2025年秋新版）· 四单元十二课",
+    intro: "对应复习资料中的“四、道德与法治（人教版）”，采用2025年秋新版八年级上册目录，共四单元、十二课。",
+    blocks: [
+      {
+        title: "第一单元 走进社会生活",
+        items: [
+          "<strong>1. 丰富的社会生活：</strong>个人是社会的一员；个人与社会相互依存。社会关系主要有血缘关系、地缘关系、业缘关系。",
+          "<strong>2. 在社会中健康成长：</strong>社会化是从自然人发展为社会人的过程；亲社会行为表现为谦让、分享、合作、帮助他人、关心社会。养成方法：在人际交往和社会实践中主动了解社会、服务社会。",
+          "<strong>3. 共建网络美好家园：</strong>网络促进信息交流、经济发展和社会治理，也可能带来沉迷、虚假信息、诈骗和隐私泄露。要提高媒介素养、理性辨别信息、文明上网、传播正能量。"
+        ]
+      },
+      {
+        title: "第二单元 维护社会秩序",
+        items: [
+          "<strong>4. 遵守社会规则：</strong>社会秩序包括交通、生产和公共场所秩序；规则包括道德、纪律、法律。规则维护秩序。遵守规则要自律与他律并重，维护和改进规则。",
+          "<strong>5. 社会生活讲道德：</strong>文明有礼有利于个人、社会和国家；诚信要求言行一致、信守承诺；友善要求宽容、换位思考、助人为乐。宽容不能突破原则和法律底线。",
+          "<strong>6. 提升法治素养：</strong>树立法治观念，尊法学法守法用法；依法办事要自觉守法、遇事找法、解决问题靠法。诉讼分民事、行政、刑事诉讼。"
+        ]
+      },
+      {
+        title: "第三单元 勇担社会责任",
+        items: [
+          "<strong>7. 追求自由平等：</strong>自由不是随心所欲，行使自由不得损害他人合法权利和公共利益；平等包括同等情况同等对待、不同情况差别对待，反对特权。",
+          "<strong>8. 维护公平正义：</strong>公平是合情合理、不偏不倚；公平有利于个人发展和社会稳定。守护正义要敢于斗争、讲究策略、见义智为，维护司法公正。",
+          "<strong>9. 积极奉献社会：</strong>责任是分内应做之事；承担责任有代价也有回报。奉献社会可通过志愿服务、社区服务、环境保护等方式实现。志愿服务精神：奉献、友爱、互助、进步。"
+        ]
+      },
+      {
+        title: "第四单元 维护国家利益",
+        items: [
+          "<strong>10. 国家利益至上：</strong>国家利益涉及政治、经济、文化、社会、军事等领域；国家核心利益包括主权、安全、领土完整、国家统一、政治制度、社会稳定和可持续发展的基本保障。国家利益与人民利益根本上一致，发生冲突时要顾全大局。",
+          "<strong>11. 军强才能国安：</strong>坚持党对人民军队的绝对领导；强军目标是听党指挥、能打胜仗、作风优良；推进国防和军队现代化，增强全民国防意识。",
+          "<strong>12. 树立总体国家安全观：</strong>国家安全是国家生存发展的重要保障、人民幸福安康的前提。贯彻总体国家安全观要以人民安全为宗旨、以政治安全为根本、以经济安全为基础、以军事科技文化社会安全为保障、以促进国际安全为依托。公民要增强意识、守法履责、依法报告危害国家安全的行为。"
+        ]
+      }
+    ]
+  },
+  {
+    num: 6,
+    label: "历史",
+    sub: "人教版（2025年修订版）· 专题梳理与必记时间线",
+    intro: "按2025年修订版八年级上册内容压缩，重点抓“时间—事件—人物—条约/结果—意义”。",
+    blocks: [
+      {
+        title: "1. 近代中国沦为半殖民地半封建社会（1839—1901）",
+        items: [
+          "<strong>鸦片战争（1839—1842）：</strong>1839年林则徐虎门销烟，显示中国人民反侵略决心；1840—1842年鸦片战争，1842年签订《南京条约》：割香港岛、赔款、开放广州等五口通商、协定关税等，中国开始沦为半殖民地半封建社会。",
+          "<strong>第二次鸦片战争与太平天国（1851—1864）：</strong>1856—1860年第二次鸦片战争，英法联军火烧圆明园；签订《天津条约》《北京条约》，俄国侵占中国北方大片领土，中国半殖民地化程度进一步加深。1851年金田起义，太平天国运动爆发；1853年定都天京；1856年天京事变；1864年天京陷落，运动失败。《天朝田亩制度》主张平均分配土地；《资政新篇》提出发展近代工商业等主张。",
+          "<strong>甲午中日战争（1894—1895）：</strong>邓世昌在黄海海战中牺牲，北洋舰队在威海卫战役中全军覆没。1895年《马关条约》：割辽东半岛、台湾全岛及附属岛屿、澎湖列岛；赔款2亿两；开放沙市、重庆、苏州、杭州；允许日本在通商口岸开设工厂。大大加深中国半殖民地化程度。",
+          "<strong>戊戌变法与八国联军侵华（1898—1901）：</strong>1898年戊戌变法：康有为、梁启超等推动，光绪帝颁布变法诏令；慈禧发动戊戌政变，变法失败。1900年八国联军侵华；1901年《辛丑条约》：赔款4.5亿两、严禁反帝活动、拆毁大沽炮台、允许外国军队驻扎铁路沿线、划定使馆界等。中国完全陷入半殖民地半封建社会的深渊。"
+        ]
+      },
+      {
+        title: "2. 近代化探索与民主革命（19世纪60年代—1916）",
+        items: [
+          "<strong>洋务运动与边疆危机：</strong>19世纪60年代至90年代中期，中央奕䜣，地方曾国藩、李鸿章、左宗棠、张之洞；口号“自强”“求富”；创办军事工业、民用企业、新式学堂和海军。是中国近代化的早期探索，但未改变封建制度。左宗棠1876年收复新疆，1884年新疆建省。",
+          "<strong>辛亥革命与北洋初期：</strong>1905年中国同盟会在东京成立，政治纲领“驱除鞑虏，恢复中华，创立民国，平均地权”；孙中山提出三民主义：民族、民权、民生。1911年10月10日武昌起义；辛亥革命推翻清王朝统治，结束两千多年君主专制制度，建立中华民国，但没有改变半殖民地半封建社会性质。1912年中华民国成立，《中华民国临时约法》颁布；袁世凯窃取革命果实，破坏共和并复辟帝制，护国战争迫使其取消帝制。"
+        ]
+      },
+      {
+        title: "3. 新民主主义革命兴起（1919—1936）",
+        items: [
+          "<strong>五四运动与中共诞生：</strong>1919年五四运动由巴黎和会中国外交失败引发，口号“外争主权，内除国贼”等；工人阶级登上政治舞台，促进马克思主义传播，是中国新民主主义革命的开端。1921年中共一大召开，中国共产党诞生，是开天辟地的大事变；1922年中共二大提出反帝反封建的民主革命纲领。",
+          "<strong>国民革命与星火燎原：</strong>1924年第一次国共合作正式形成，黄埔军校建立；1926年北伐战争开始，主要对象为吴佩孚、孙传芳、张作霖。1927年南昌起义打响武装反抗国民党反动统治第一枪；秋收起义后毛泽东进军井冈山，开辟农村包围城市、武装夺取政权的道路。1929年古田会议确立思想建党、政治建军原则。",
+          "<strong>红军长征（1934—1936）：</strong>1934年红军长征开始；1935年遵义会议成为中国共产党历史上生死攸关的转折点；四渡赤水、巧渡金沙江等帮助红军摆脱追击；1936年红军三大主力会师，长征胜利。"
+        ]
+      },
+      {
+        title: "4. 全民族抗日战争（1931—1945）",
+        items: [
+          "<strong>局部抗战与西安事变：</strong>1931年九一八事变，日本侵占东北，中国人民局部抗战开始；1935年一二·九运动推动抗日救亡高潮；1936年西安事变由张学良、杨虎城发动，在中国共产党努力下和平解决，抗日民族统一战线初步形成。",
+          "<strong>全民族抗战与重大战役：</strong>1937年七七事变标志全民族抗战开始；国共第二次合作、抗日民族统一战线正式建立。重要战役：淞沪会战粉碎日军三个月灭亡中国的计划；平型关大捷是全民族抗战爆发后中国军队主动对日作战的第一个重大胜利；台儿庄战役是正面战场取得的重大胜利；武汉会战后抗战进入战略相持阶段；1940年彭德怀指挥百团大战，沉重打击日军。",
+          "<strong>铭记历史与抗战胜利：</strong>1937年12月南京大屠杀，铭记历史、珍爱和平。1945年中共七大确立毛泽东思想为党的指导思想；8月15日日本宣布无条件投降，9月2日签署投降书。抗战是近代以来中国反抗外敌入侵第一次取得完全胜利的民族解放战争，中国战场是世界反法西斯战争东方主战场。"
+        ]
+      },
+      {
+        title: "5. 人民解放战争（1945—1949）",
+        items: [
+          "<strong>重庆谈判与战略进攻：</strong>1945年重庆谈判，10月10日签署“双十协定”；1946年6月国民党军队进攻中原解放区，全面内战爆发。1947年刘伯承、邓小平率军挺进大别山，揭开战略进攻序幕；《中国土地法大纲》推动解放区土地改革，调动农民积极性。",
+          "<strong>三大战役与南京解放：</strong>三大战役：辽沈战役（1948.9—11，林彪、罗荣桓）；淮海战役（1948.11—1949.1，刘伯承、陈毅、邓小平、粟裕、谭震林等）；平津战役（1948.11—1949.1，林彪、罗荣桓、聂荣臻）。三大战役基本消灭国民党军队主力。1949年4月渡江战役，4月23日南京解放，国民党在大陆的统治结束。1949年3月中共七届二中全会在西柏坡召开，党的工作重心由乡村转向城市。"
+        ]
+      },
+      {
+        title: "6. 必记时间线、易混点与材料题框架",
+        items: [
+          "<strong>必记时间线：</strong>1839虎门销烟；1840鸦片战争；1842《南京条约》；1851金田起义；1856第二次鸦片战争；1860火烧圆明园；1864太平天国失败；19世纪60年代至90年代中期洋务运动；1876收复新疆；1884新疆建省；1894甲午战争；1895《马关条约》；1898戊戌变法；1900八国联军侵华；1901《辛丑条约》；1905同盟会成立；1911武昌起义；1912中华民国成立；1919五四运动；1921中共成立；1924第一次国共合作；1926北伐；1927南昌起义、秋收起义；1931九一八事变；1935遵义会议；1936西安事变；1937七七事变；1940百团大战；1945抗战胜利；1946全面内战；1947刘邓挺进大别山；1948—1949三大战役；1949渡江战役、南京解放。",
+          "<strong>易混点辨析：</strong>鸦片战争使中国开始沦为半殖民地半封建社会；第二次鸦片战争使其程度进一步加深；《马关条约》大大加深；《辛丑条约》使中国完全陷入半殖民地半封建社会的深渊。洋务运动是学习技术，戊戌变法是制度改良，辛亥革命是资产阶级民主革命。九一八事变标志局部抗战开始，七七事变标志全民族抗战开始。平型关大捷属共产党领导的敌后战场，台儿庄战役属国民党正面战场。三大战役顺序：辽沈、淮海、平津；渡江战役在三大战役之后。",
+          "<strong>材料题答题框架：</strong>识别事件：抓时间、地点、人物和关键词。原因：从政治、经济、思想和社会背景分析。影响/意义：从政治、经济、社会、思想和国际地位分析。失败原因：考虑领导、阶级局限、社会条件和外部环境。人物评价：结合时代背景、主要贡献和历史局限全面评价。"
+        ]
+      }
+    ]
+  }
+];
+
+(function initReviewReader() {
+  const tocList = document.getElementById('rv-toc-list');
+  const titleEl = document.getElementById('rv-subject-title');
+  const subEl = document.getElementById('rv-paper-sub');
+  const bodyEl = document.getElementById('rv-subject-body');
+  const noteEl = document.getElementById('rv-note-text');
+  const badgeEl = document.getElementById('rv-progress-badge');
+  const prevBtn = document.getElementById('rv-prev-btn');
+  const nextBtn = document.getElementById('rv-next-btn');
+  if (!tocList || !titleEl || !bodyEl) return;
+
+  noteEl.textContent = REVIEW_NOTE;
+  let currentIndex = 0;
+
+  REVIEW_SUBJECTS.forEach((subj, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'hy-toc-btn' + (idx === 0 ? ' active' : '');
+    btn.dataset.index = String(idx);
+    btn.innerHTML = `<span>${subj.label}</span><span class="hy-toc-num">${String(subj.num).padStart(2, '0')}</span>`;
+    btn.addEventListener('click', () => selectSubject(idx));
+    tocList.appendChild(btn);
+  });
+
+  function selectSubject(idx) {
+    if (idx < 0 || idx >= REVIEW_SUBJECTS.length) return;
+    currentIndex = idx;
+    const subj = REVIEW_SUBJECTS[idx];
+
+    titleEl.textContent = subj.label;
+    if (subEl) subEl.textContent = subj.sub;
+    badgeEl.textContent = `当前科目：${subj.label} (${subj.num} / ${REVIEW_SUBJECTS.length})`;
+
+    let html = '';
+    if (subj.intro) {
+      html += `<div class="rv-intro">${subj.intro}</div>`;
+    }
+    subj.blocks.forEach(block => {
+      html += `<div class="rv-block">`;
+      html += `<h3 class="rv-block-title">${block.title}</h3>`;
+      html += `<ul class="rv-list">`;
+      block.items.forEach(item => {
+        html += `<li>${item}</li>`;
+      });
+      html += `</ul></div>`;
+    });
+    bodyEl.innerHTML = html;
+
+    const btns = tocList.querySelectorAll('.hy-toc-btn');
+    btns.forEach((b, i) => {
+      b.classList.toggle('active', i === idx);
+    });
+
+    if (prevBtn) prevBtn.disabled = idx === 0;
+    if (nextBtn) nextBtn.disabled = idx === REVIEW_SUBJECTS.length - 1;
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      if (currentIndex > 0) {
+        selectSubject(currentIndex - 1);
+        const activeBtn = tocList.querySelector('.hy-toc-btn.active');
+        if (activeBtn) activeBtn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      if (currentIndex < REVIEW_SUBJECTS.length - 1) {
+        selectSubject(currentIndex + 1);
+        const activeBtn = tocList.querySelector('.hy-toc-btn.active');
+        if (activeBtn) activeBtn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+    });
+  }
+
+  selectSubject(0);
 })();
 
 </script>
