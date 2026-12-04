@@ -92,20 +92,20 @@ body{
   align-items:center;
   gap:9px;
   padding:8px 18px;
-  border:1px solid rgba(255,255,255,.42);
+  border:1px solid rgba(255,255,255,.48);
   border-radius:999px;
-  background:linear-gradient(135deg,rgba(255,255,255,.11) 0%,rgba(255,255,255,.02) 50%,rgba(255,255,255,.08) 100%);
-  backdrop-filter:blur(28px) saturate(210%) contrast(106%);
-  -webkit-backdrop-filter:blur(28px) saturate(210%) contrast(106%);
-  color:#f2f6ff;
+  background:linear-gradient(135deg,rgba(255,255,255,.055) 0%,rgba(255,255,255,.01) 50%,rgba(255,255,255,.04) 100%);
+  backdrop-filter:blur(10px) saturate(165%) brightness(1.06);
+  -webkit-backdrop-filter:blur(10px) saturate(165%) brightness(1.06);
+  color:#f6f9ff;
   font-size:12px;
   font-weight:600;
   letter-spacing:.18em;
   text-transform:uppercase;
   box-shadow:
-    0 12px 32px rgba(0,0,0,.75),
-    inset 0 1.5px 1px rgba(255,255,255,.65),
-    inset 0 -1px 1px rgba(255,255,255,.18);
+    0 10px 28px rgba(0,0,0,.62),
+    inset 0 1.2px 1px rgba(255,255,255,.72),
+    inset 0 -1px 1px rgba(255,255,255,.14);
 }
 .dot{width:7px;height:7px;border-radius:50%;background:#ffffff;box-shadow:0 0 12px #ffffff,0 0 22px #8bd5ff}
 h1{
@@ -123,12 +123,12 @@ h1{
   margin:14px auto 0;
   padding:8px 18px;
   border-radius:999px;
-  border:1px solid rgba(255,255,255,.26);
-  background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.02));
-  backdrop-filter:blur(22px) saturate(190%);
-  -webkit-backdrop-filter:blur(22px) saturate(190%);
-  box-shadow:inset 0 1px 1px rgba(255,255,255,.4),0 6px 20px rgba(0,0,0,.5);
-  color:#dbe6ff;
+  border:1px solid rgba(255,255,255,.32);
+  background:linear-gradient(135deg,rgba(255,255,255,.04),rgba(255,255,255,.008));
+  backdrop-filter:blur(8px) saturate(155%) brightness(1.04);
+  -webkit-backdrop-filter:blur(8px) saturate(155%) brightness(1.04);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.45),0 6px 20px rgba(0,0,0,.42);
+  color:#e4ecff;
   font-size:13px;
   letter-spacing:.03em;
   line-height:1.6;
@@ -137,20 +137,20 @@ h1{
 /* iOS 26 Ultra-Transparent Liquid Glass Panel */
 .panel{
   position:relative;
-  border:1px solid rgba(255,255,255,.38);
+  border:1px solid rgba(255,255,255,.42);
   border-radius:28px;
   background:
-    radial-gradient(130% 90% at 8% 0%,rgba(255,255,255,.14) 0%,rgba(255,255,255,.02) 48%,rgba(255,255,255,.01) 100%),
-    linear-gradient(155deg,rgba(255,255,255,.09) 0%,rgba(255,255,255,.02) 46%,rgba(255,255,255,.06) 100%);
-  backdrop-filter:blur(28px) saturate(220%) brightness(1.05);
-  -webkit-backdrop-filter:blur(28px) saturate(220%) brightness(1.05);
+    radial-gradient(130% 90% at 8% 0%,rgba(255,255,255,.075) 0%,rgba(255,255,255,.01) 46%,rgba(255,255,255,0) 100%),
+    linear-gradient(155deg,rgba(255,255,255,.042) 0%,rgba(255,255,255,.006) 50%,rgba(255,255,255,.028) 100%);
+  backdrop-filter:blur(10px) saturate(160%) brightness(1.05);
+  -webkit-backdrop-filter:blur(10px) saturate(160%) brightness(1.05);
   box-shadow:
-    0 24px 72px rgba(0,0,0,.82),
-    0 4px 18px rgba(0,0,0,.45),
-    inset 0 1.5px 1.5px rgba(255,255,255,.72),
-    inset 0 -1.5px 2px rgba(255,255,255,.22),
-    inset 1.5px 0 1.5px rgba(255,255,255,.34),
-    inset -1.5px 0 1.5px rgba(255,255,255,.28);
+    0 20px 60px rgba(0,0,0,.68),
+    0 4px 16px rgba(0,0,0,.35),
+    inset 0 1.5px 1.2px rgba(255,255,255,.76),
+    inset 0 -1.5px 2px rgba(255,255,255,.16),
+    inset 1.2px 0 1.2px rgba(255,255,255,.32),
+    inset -1.2px 0 1.2px rgba(255,255,255,.25);
   overflow:hidden;
   margin-bottom:28px;
   transform:translateZ(0);
@@ -226,9 +226,10 @@ h1{
   transform:translateY(-1px);
 }
 
-/* iOS 26 Ultra-Transparent Liquid Glass Segmented Control */
+/* Liquid Glass Navigation Bar (Ultra-Transparent Refraction + Jelly Press + Volume Light + Lit Glow) */
 .nav-tabs{
   position:relative;
+  z-index:20;
   display:flex;
   justify-content:center;
   flex-wrap:wrap;
@@ -237,40 +238,68 @@ h1{
   padding:7px;
   width:fit-content;
   border-radius:999px;
-  border:1px solid rgba(255,255,255,.4);
-  background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.025));
-  backdrop-filter:blur(30px) saturate(220%);
-  -webkit-backdrop-filter:blur(30px) saturate(220%);
+  border:1px solid rgba(255,255,255,.46);
+  background:linear-gradient(135deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+  overflow:visible;
   box-shadow:
-    0 16px 40px rgba(0,0,0,.78),
-    inset 0 1.5px 1px rgba(255,255,255,.65),
-    inset 0 -1px 1px rgba(255,255,255,.22);
+    0 4px 12px rgba(0,0,0,.28),
+    0 16px 38px rgba(0,0,0,.55),
+    0 -8px 20px inset rgba(0,0,0,.08),
+    inset 0 1.4px 1px rgba(255,255,255,.72);
+  transition:box-shadow .28s cubic-bezier(.22,1,.36,1),border-color .28s ease;
+}
+.nav-tabs .lg-refract-layer{
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  z-index:0;
+  background:rgba(255,255,255,.025);
+  backdrop-filter:url(#top-nav-lg-filter) blur(0.25px) contrast(1.2) brightness(1.05) saturate(1.1);
+  -webkit-backdrop-filter:url(#top-nav-lg-filter) blur(0.25px) contrast(1.2) brightness(1.05) saturate(1.1);
+}
+.nav-tabs .lit-glow{
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  z-index:1;
+  background:radial-gradient(circle at var(--lx,50%) var(--ly,50%),
+    rgba(255,255,255,.9) 0%, rgba(255,255,255,.25) 40%, transparent 70%);
+  mix-blend-mode:soft-light;
+  opacity:0;
+  transition:opacity .25s ease;
 }
 .nav-tab{
+  position:relative;
+  z-index:2;
   padding:10px 20px;
   border-radius:999px;
-  border:1px solid transparent;
-  background:transparent;
-  color:#d6e1f8;
+  border:1px solid rgba(255,255,255,.22);
+  background:linear-gradient(145deg,rgba(255,255,255,.04),rgba(255,255,255,.008));
+  color:rgba(255,255,255,.9);
   font-size:14px;
   font-weight:650;
   letter-spacing:.04em;
   cursor:pointer;
-  transition:all .26s cubic-bezier(.22,1,.36,1);
-  display:flex;
-  align-items:center;
-  gap:6px;
+  user-select:none;
+  touch-action:none;
+  transform-origin:50% 50%;
+  box-shadow:0 4px 10px rgba(0,0,0,.22),0 -6px 14px inset rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.35);
+  transition:color .25s ease,background .25s ease,border-color .25s ease,box-shadow .25s ease;
 }
 .nav-tab:hover{
   color:#ffffff;
-  background:rgba(255,255,255,.08);
+  background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.025));
+  border-color:rgba(255,255,255,.52);
 }
 .nav-tab.active{
-  background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(225,242,255,.84));
+  background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(225,242,255,.85));
   border:1px solid rgba(255,255,255,.95);
   color:#080c14;
   box-shadow:
     0 8px 24px rgba(255,255,255,.32),
+    0 -6px 16px inset rgba(0,0,0,.1),
     inset 0 1.5px 1px rgba(255,255,255,1);
 }
 
@@ -286,13 +315,13 @@ h1{
   padding:14px 16px;
   border:1px solid rgba(255,255,255,.36);
   border-radius:16px;
-  background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.02));
-  backdrop-filter:blur(18px);
-  -webkit-backdrop-filter:blur(18px);
+  background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.008));
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
   color:#ffffff;
   font-size:15px;
   outline:none;
-  box-shadow:inset 0 1px 1px rgba(255,255,255,.45),0 6px 18px rgba(0,0,0,.3);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.48),0 6px 18px rgba(0,0,0,.28);
   transition:border .2s,box-shadow .2s,background .2s;
 }
 .question input::placeholder{color:#8e9bb8}
@@ -347,10 +376,10 @@ h1{
   gap:13px;
   padding:15px 17px;
   border-radius:18px;
-  background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.02));
-  border:1px solid rgba(255,255,255,.28);
-  backdrop-filter:blur(20px) saturate(190%);
-  -webkit-backdrop-filter:blur(20px) saturate(190%);
+  background:linear-gradient(145deg,rgba(255,255,255,.04),rgba(255,255,255,.008));
+  border:1px solid rgba(255,255,255,.32);
+  backdrop-filter:blur(8px) saturate(155%);
+  -webkit-backdrop-filter:blur(8px) saturate(155%);
   box-shadow:
     0 10px 26px rgba(0,0,0,.42),
     inset 0 1px 1px rgba(255,255,255,.5),
@@ -428,8 +457,8 @@ h1{
   gap:12px;
   padding:14px 16px;
   border-radius:16px;
-  background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.018));
-  border:1px solid rgba(255,255,255,.26);
+  background:linear-gradient(145deg,rgba(255,255,255,.038),rgba(255,255,255,.006));
+  border:1px solid rgba(255,255,255,.3);
   box-shadow:inset 0 1px 1px rgba(255,255,255,.45),0 8px 20px rgba(0,0,0,.35);
   transition:transform .22s cubic-bezier(.22,1,.36,1),background .22s ease,border-color .22s ease;
 }
@@ -483,8 +512,8 @@ thead th{padding:12px 16px;color:#c7d4f0;text-align:left;font-size:12px;font-wei
 .grades-table thead th:nth-child(2){width:65%}
 
 tbody tr{
-  background:linear-gradient(135deg,rgba(255,255,255,.075),rgba(255,255,255,.018));
-  box-shadow:0 6px 18px rgba(0,0,0,.32);
+  background:linear-gradient(135deg,rgba(255,255,255,.035),rgba(255,255,255,.006));
+  box-shadow:0 6px 18px rgba(0,0,0,.25);
   transition:transform .24s cubic-bezier(.22,1,.36,1),background .24s ease,box-shadow .24s ease;
 }
 tbody tr:hover{
@@ -592,8 +621,18 @@ tbody td:last-child{
     <div class="contact-note">如有补充和纠错，请联系作者，联系方式：QQ：2730765221 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 微信：YanyuanP-7891</div>
   </header>
 
-  <!-- 栏目切换导航 -->
-  <nav class="nav-tabs" aria-label="栏目切换">
+  <!-- 栏目切换导航（Liquid Glass 液态玻璃） -->
+  <svg width="0" height="0" style="position:fixed;top:0;left:0;pointer-events:none;z-index:-1;" aria-hidden="true">
+    <defs>
+      <filter id="top-nav-lg-filter" filterUnits="userSpaceOnUse" x="0" y="0" width="1060" height="80" color-interpolation-filters="sRGB">
+        <feImage id="top-nav-lg-map" preserveAspectRatio="none" width="1060" height="80" href="" />
+        <feDisplacementMap in="SourceGraphic" in2="top-nav-lg-map" xChannelSelector="R" yChannelSelector="G" scale="0" id="top-nav-lg-disp" />
+      </filter>
+    </defs>
+  </svg>
+  <nav class="nav-tabs" id="top-nav-glass" aria-label="栏目切换">
+    <div class="lg-refract-layer" aria-hidden="true"></div>
+    <div class="lit-glow" aria-hidden="true"></div>
     <button type="button" class="nav-tab active" data-target="chronicle">📜 大事年表</button>
     <button type="button" class="nav-tab" data-target="gossip">🔒 班级绯闻表</button>
     <button type="button" class="nav-tab" data-target="grades">📊 班级成绩排名</button>
@@ -1975,6 +2014,268 @@ authorForm.addEventListener('submit', function(event) {
 
   requestAnimationFrame(renderXmas);
 })();
+
+// 顶部导航栏液态玻璃引擎（基于 docs-算法与参数.md / liquid-glass.js / showcase.html）
+(function initTopNavLiquidGlass() {
+  const navEl = document.getElementById('top-nav-glass');
+  if (!navEl) return;
+
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const XLINK = 'http://www.w3.org/1999/xlink';
+  const filterEl = document.getElementById('top-nav-lg-filter');
+  const feImage = document.getElementById('top-nav-lg-map');
+  const feDisp = document.getElementById('top-nav-lg-disp');
+  const navGlow = navEl.querySelector('.lit-glow');
+
+  function smoothStep(a, b, t) {
+    t = Math.max(0, Math.min(1, (t - a) / (b - a)));
+    return t * t * (3 - 2 * t);
+  }
+
+  function roundedRectSDF(x, y, w, h, r) {
+    const qx = Math.abs(x) - w + r;
+    const qy = Math.abs(y) - h + r;
+    return Math.min(Math.max(qx, qy), 0) + Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) - r;
+  }
+
+  // 生成内缩 SDF 位移贴图并更新 feDisplacementMap scale
+  let strength = 1;
+  const mapCanvas = document.createElement('canvas');
+  const mapCtx = mapCanvas.getContext('2d');
+
+  function updateNavRefractionMap() {
+    const W = Math.max(8, Math.round(navEl.offsetWidth));
+    const H = Math.max(8, Math.round(navEl.offsetHeight));
+    mapCanvas.width = W;
+    mapCanvas.height = H;
+    if (filterEl) {
+      filterEl.setAttribute('width', String(W));
+      filterEl.setAttribute('height', String(H));
+    }
+    if (feImage) {
+      feImage.setAttribute('width', String(W));
+      feImage.setAttribute('height', String(H));
+    }
+
+    const data = new Uint8ClampedArray(W * H * 4);
+    const raw = [];
+    let maxScale = 0;
+
+    for (let i = 0; i < data.length; i += 4) {
+      const x = (i / 4) % W;
+      const y = Math.floor(i / 4 / W);
+      const ix = x / W - 0.5;
+      const iy = y / H - 0.5;
+      const d = roundedRectSDF(ix, iy, 0.3, 0.2, 0.6);
+      const disp = smoothStep(0.8, 0, d - 0.15 / strength);
+      const s = smoothStep(0, 1, disp);
+      const px = (ix * s + 0.5) * W;
+      const py = (iy * s + 0.5) * H;
+      const dx = px - x;
+      const dy = py - y;
+      maxScale = Math.max(maxScale, Math.abs(dx), Math.abs(dy));
+      raw.push(dx, dy);
+    }
+
+    maxScale *= 0.5;
+    if (maxScale < 0.001) maxScale = 0.001;
+
+    let idx = 0;
+    for (let i = 0; i < data.length; i += 4) {
+      const rVal = raw[idx++] / maxScale + 0.5;
+      const gVal = raw[idx++] / maxScale + 0.5;
+      data[i] = Math.max(0, Math.min(255, rVal * 255));
+      data[i + 1] = Math.max(0, Math.min(255, gVal * 255));
+      data[i + 2] = 0;
+      data[i + 3] = 255;
+    }
+
+    mapCtx.putImageData(new ImageData(data, W, H), 0, 0);
+    if (feImage && feDisp) {
+      feImage.setAttributeNS(XLINK, 'href', mapCanvas.toDataURL());
+      feDisp.setAttribute('scale', String(maxScale));
+    }
+  }
+
+  updateNavRefractionMap();
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(updateNavRefractionMap).observe(navEl);
+  }
+  window.addEventListener('resize', updateNavRefractionMap, { passive: true });
+
+  // 弹簧回弹公式：springEase(t) = 1 - exp(-5t) * cos(9t)，时长 500ms
+  function springEase(t) {
+    return 1 - Math.exp(-5 * t) * Math.cos(9 * t);
+  }
+
+  // 体积光（从整个按钮轮廓发出，按 2.6 倍包络做椭圆缩放，寿命 1400ms）
+  function emitVolumeLight(btn) {
+    const r = btn.getBoundingClientRect();
+    const cx = r.left + r.width / 2;
+    const cy = r.top + r.height / 2;
+    const baseSize = 900;
+    const sx = (r.width * 2.6) / baseSize;
+    const sy = Math.max(0.22, (r.height * 2.6) / baseSize);
+
+    const vl = document.createElement('div');
+    vl.style.cssText = [
+      'position:fixed',
+      'pointer-events:none',
+      'z-index:75',
+      'left:' + (cx - baseSize / 2) + 'px',
+      'top:' + (cy - baseSize / 2) + 'px',
+      'width:' + baseSize + 'px',
+      'height:' + baseSize + 'px',
+      'border-radius:50%',
+      'background:radial-gradient(circle,rgba(255,255,255,0.72) 0%,rgba(215,242,255,0.28) 34%,transparent 66%)',
+      'mix-blend-mode:screen',
+      'opacity:0.95',
+      'transform-origin:50% 50%',
+      'transform:scale(' + (sx * 0.35) + ',' + (sy * 0.35) + ')',
+      'transition:transform 1.4s cubic-bezier(0.16,1,0.3,1),opacity 1.4s cubic-bezier(0.16,1,0.3,1)'
+    ].join(';');
+
+    document.body.appendChild(vl);
+    requestAnimationFrame(() => {
+      vl.style.transform = 'scale(' + (sx * 1.15) + ',' + (sy * 1.15) + ')';
+      vl.style.opacity = '0';
+      setTimeout(() => vl.remove(), 1450);
+    });
+  }
+
+  // 光晕互相影响（照亮导航条与相邻玻璃元素）
+  function setLitOnElement(el, cx, cy, intensity) {
+    const glow = el.querySelector('.lit-glow');
+    if (!glow) return;
+    if (intensity <= 0.02) {
+      glow.style.opacity = '0';
+      return;
+    }
+    const r = el.getBoundingClientRect();
+    glow.style.setProperty('--lx', (((cx - r.left) / Math.max(1, r.width)) * 100).toFixed(1) + '%');
+    glow.style.setProperty('--ly', (((cy - r.top) / Math.max(1, r.height)) * 100).toFixed(1) + '%');
+    glow.style.opacity = Math.min(1, intensity).toFixed(2);
+  }
+
+  function illuminateNeighbors(srcBtn, cx, cy, radius, baseIntensity) {
+    const targets = [navEl, ...document.querySelectorAll('.panel')];
+    targets.forEach(target => {
+      if (target === srcBtn) return;
+      const r = target.getBoundingClientRect();
+      const dist = Math.hypot((r.left + r.width / 2) - cx, (r.top + r.height / 2) - cy);
+      const factor = Math.max(0, 1 - dist / radius);
+      if (target === navEl && navGlow) {
+        setLitOnElement(navEl, cx, cy, baseIntensity * factor);
+      } else if (factor > 0.05) {
+        target.style.boxShadow =
+          '0 24px 72px rgba(0,0,0,.82), 0 0 ' + Math.round(28 * factor) + 'px rgba(255,255,255,' + (0.25 * factor).toFixed(2) + '), inset 0 1.5px 1.5px rgba(255,255,255,.72)';
+      }
+    });
+  }
+
+  function clearNeighborsIllumination() {
+    if (navGlow) navGlow.style.opacity = '0';
+    document.querySelectorAll('.panel').forEach(p => {
+      p.style.boxShadow = '';
+    });
+  }
+
+  // 为每个导航按钮绑定果冻压扁 + 局部朝指针鼓出 + 500ms 弹簧回弹 + 体积光
+  const tabs = navEl.querySelectorAll('.nav-tab');
+  tabs.forEach(btn => {
+    let pressed = false;
+    let rafId = null;
+
+    function resetBtnPose() {
+      btn.style.transformOrigin = '50% 50%';
+      btn.style.transform = '';
+      btn.style.boxShadow = '';
+    }
+
+    function jellyRelease(fromAmount) {
+      if (rafId) cancelAnimationFrame(rafId);
+      const t0 = performance.now();
+      const dur = 500;
+      function step(now) {
+        const t = Math.min(1, (now - t0) / dur);
+        const rem = fromAmount * (1 - springEase(t));
+        const sx = 1 + rem * 0.45;
+        const sy = 1 - rem * 0.35;
+        btn.style.transform = 'scale(' + sx.toFixed(4) + ',' + sy.toFixed(4) + ')';
+        if (t < 1) {
+          rafId = requestAnimationFrame(step);
+        } else {
+          rafId = null;
+          resetBtnPose();
+        }
+      }
+      rafId = requestAnimationFrame(step);
+    }
+
+    btn.addEventListener('pointerdown', e => {
+      pressed = true;
+      if (rafId) cancelAnimationFrame(rafId);
+      strength = 1.3;
+      updateNavRefractionMap();
+
+      const r = btn.getBoundingClientRect();
+      const cx = r.left + r.width / 2;
+      const cy = r.top + r.height / 2;
+      const dx = e.clientX - cx;
+      const dy = e.clientY - cy;
+      const dist = Math.hypot(dx, dy);
+      const ux = dist > 0.001 ? dx / dist : 0;
+      const uy = dist > 0.001 ? dy / dist : 0;
+
+      // 局部拉伸：origin 移到指针反侧 30% 处，与按压压扁 scale(1.05, 0.93) 叠加
+      btn.style.transformOrigin = (50 - ux * 30).toFixed(1) + '% ' + (50 - uy * 30).toFixed(1) + '%';
+      const k = Math.min(0.14, dist / 900);
+      const sx = 1.05 * (1 + k);
+      const sy = 0.93 * (1 + k * 0.75);
+      btn.style.transform =
+        'translate3d(' + (ux * k * 26).toFixed(2) + 'px,' + (uy * k * 26).toFixed(2) + 'px,0) scale(' + sx.toFixed(4) + ',' + sy.toFixed(4) + ')';
+      btn.style.boxShadow =
+        '0 2px 4px rgba(0,0,0,0.3), 0 0 22px 5px rgba(255,255,255,0.65), inset 0 8px 18px rgba(0,0,0,0.22)';
+
+      emitVolumeLight(btn);
+      illuminateNeighbors(btn, e.clientX, e.clientY, 760, 0.95);
+    });
+
+    btn.addEventListener('pointermove', e => {
+      if (!pressed) return;
+      const r = btn.getBoundingClientRect();
+      const cx = r.left + r.width / 2;
+      const cy = r.top + r.height / 2;
+      const dx = e.clientX - cx;
+      const dy = e.clientY - cy;
+      const dist = Math.hypot(dx, dy);
+      const ux = dist > 0.001 ? dx / dist : 0;
+      const uy = dist > 0.001 ? dy / dist : 0;
+
+      btn.style.transformOrigin = (50 - ux * 30).toFixed(1) + '% ' + (50 - uy * 30).toFixed(1) + '%';
+      const k = Math.min(0.14, dist / 900);
+      const sx = 1.05 * (1 + k);
+      const sy = 0.93 * (1 + k * 0.75);
+      btn.style.transform =
+        'translate3d(' + (ux * k * 26).toFixed(2) + 'px,' + (uy * k * 26).toFixed(2) + 'px,0) scale(' + sx.toFixed(4) + ',' + sy.toFixed(4) + ')';
+      illuminateNeighbors(btn, e.clientX, e.clientY, 760, 0.95);
+    });
+
+    function finishPress() {
+      if (!pressed) return;
+      pressed = false;
+      strength = 1;
+      updateNavRefractionMap();
+      clearNeighborsIllumination();
+      jellyRelease(0.14);
+    }
+
+    btn.addEventListener('pointerup', finishPress);
+    btn.addEventListener('pointercancel', finishPress);
+    btn.addEventListener('lostpointercapture', finishPress);
+  });
+})();
+
 </script>
 </body>
 </html>
